@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <meta
+    name="description"
+    content="CampusPulse AI - Discover internships, hackathons, scholarships, certifications, workshops and career opportunities personalized for students."
+  />
+
+  <title>CampusPulse AI | Student Opportunity Hub</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+  <!-- =========================================================
+       LOADING SCREEN
+  ========================================================== -->
+
+  <div id="loading" class="loading-screen">
+    <div class="loading-card">
+      <div class="loading-spinner"></div>
+
+      <h2>CampusPulse AI</h2>
+
+      <p>
+        Preparing your personalized opportunity workspace...
+      </p>
+    </div>
+  </div>
+
+
+  <!-- =========================================================
+       AUTHENTICATION
+  ========================================================== -->
+
+  <section id="authScreen" class="auth-screen">
+
+    <div class="auth-card">
+
+      <!-- Brand -->
+
+      <div class="auth-brand">
+
+        <div class="brand-icon">
+          CP
+        </div>
+
+        <div>
+          <span class="eyebrow">
+            STUDENT OPPORTUNITY PLATFORM
+          </span>
+
+          <h1>CampusPulse AI</h1>
+
+          <p>
+            Discover opportunities that match your skills,
+            interests, and career goals.
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- Login / Register -->
+
+      <div class="auth-toggle">
+
+        <button
+          class="pill active"
+          id="showLoginBtn"
+          type="button"
+        >
+          Login
+        </button>
+
+        <button
+          class="pill"
+          id="showSignupBtn"
+          type="button"
+        >
+          Create Account
+        </button>
+
+      </div>
+
+
+      <!-- Login -->
+
+      <form
+        id="loginForm"
+        class="auth-form active"
+      >
+
+        <label>
+          Email
+
+          <input
+            type="email"
+            id="loginEmail"
+            placeholder="you@college.edu"
+            required
+          />
+        </label>
+
+
+        <label>
+          Password
+
+          <input
+            type="password"
+            id="loginPassword"
+            placeholder="Enter your password"
+            required
+          />
+        </label>
+
+
+        <button
+          type="submit"
+          class="btn primary full"
+        >
+          Sign In
+        </button>
+
+      </form>
+
+
+      <!-- Registration -->
+
+      <form
+        id="signupForm"
+        class="auth-form"
+      >
+
+        <label>
+          Full Name
+
+          <input
+            type="text"
+            id="signupName"
+            placeholder="Your full name"
+            required
+          />
+        </label>
+
+
+        <label>
+          College Email
+
+          <input
+            type="email"
+            id="signupEmail"
+            placeholder="you@college.edu"
+            required
+          />
+        </label>
+
+
+        <label>
+          Password
+
+          <input
+            type="password"
+            id="signupPassword"
+            placeholder="Create a password"
+            required
+          />
+        </label>
+
+
+        <button
+          type="submit"
+          class="btn primary full"
+        >
+          Create Student Account
+        </button>
+
+      </form>
+
+
+      <p class="auth-footer">
+        Built to help students discover better opportunities.
+      </p>
+
+    </div>
+
+  </section>
+
+
+
+  <!-- =========================================================
+       MAIN APPLICATION
+  ========================================================== -->
+
+  <div
+    id="appShell"
+    class="app-shell hidden"
+  >
+
+
+    <!-- =======================================================
+         SIDEBAR
+    ======================================================== -->
+
+    <aside class="sidebar">
+
+      <!-- Brand -->
+
+      <div class="brand-block">
+
+        <div class="brand-icon">
+          CP
+        </div>
+
+        <div>
+          <h3>CampusPulse AI</h3>
+
+          <p>
+            Student Opportunity Hub
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- Navigation -->
+
+      <nav class="nav-links">
+
+        <a
+          href="#overview"
+          class="nav-link active"
+        >
+          <span>⌂</span>
+          Overview
+        </a>
+
+
+        <a
+          href="#opportunities"
+          class="nav-link"
+        >
+          <span>◈</span>
+          Opportunities
+        </a>
+
+
+        <a
+          href="#resume"
+          class="nav-link"
+        >
+          <span>▤</span>
+          Resume Analysis
+        </a>
+
+
+        <a
+          href="#events"
+          class="nav-link"
+        >
+          <span>◷</span>
+          Events
+        </a>
+
+
+        <a
+          href="#saved"
+          class="nav-link"
+        >
+          <span>♡</span>
+          Saved
+        </a>
+
+      </nav>
+
+
+      <!-- Profile Status -->
+
+      <div class="sidebar-card">
+
+        <span class="eyebrow">
+          PROFILE STATUS
+        </span>
+
+        <h4 id="sidebarName">
+          Student Name
+        </h4>
+
+
+        <div class="progress-bar">
+          <span id="sidebarProgress"></span>
+        </div>
+
+
+        <p
+          class="muted"
+          id="sidebarSummary"
+        >
+          Complete your profile to receive better recommendations.
+        </p>
+
+      </div>
+
+
+      <!-- Sidebar Footer -->
+
+      <div class="sidebar-footer">
+
+        <span>
+          CampusPulse AI
+        </span>
+
+        <small>
+          Student Career Intelligence
+        </small>
+
+      </div>
+
+    </aside>
+
+
+
+    <!-- =======================================================
+         MAIN CONTENT
+    ======================================================== -->
+
+    <main class="main-content">
+
+
+      <!-- =====================================================
+           TOP BAR
+      ====================================================== -->
+
+      <header class="topbar">
+
+        <div>
+
+          <span class="eyebrow">
+            STUDENT DASHBOARD
+          </span>
+
+          <h2 id="welcomeTitle">
+            Welcome back
+          </h2>
+
+        </div>
+
+
+        <div class="topbar-actions">
+
+          <button
+            class="icon-btn"
+            id="themeToggle"
+            title="Change theme"
+          >
+            ☼
+          </button>
+
+
+          <button
+            class="icon-btn"
+            id="profileButton"
+            title="Edit profile"
+          >
+            ◯
+          </button>
+
+
+          <button
+            class="icon-btn"
+            id="notificationButton"
+            title="Notifications"
+          >
+            ♢
+          </button>
+
+        </div>
+
+      </header>
+
+
+
+      <!-- =====================================================
+           OVERVIEW
+      ====================================================== -->
+
+      <section
+        id="overview"
+        class="hero-panel"
+      >
+
+        <div class="hero-content">
+
+          <span class="eyebrow">
+            PERSONALIZED OPPORTUNITY DISCOVERY
+          </span>
+
+          <h1>
+            Find opportunities that move your career forward.
+          </h1>
+
+          <p id="heroSubtitle">
+            CampusPulse AI analyzes your profile and helps you
+            discover internships, hackathons, scholarships,
+            certifications and events relevant to your goals.
+          </p>
+
+
+          <div class="hero-actions">
+
+            <a
+              href="#opportunities"
+              class="btn primary"
+            >
+              Explore Opportunities
+            </a>
+
+
+            <a
+              href="#resume"
+              class="btn secondary"
+            >
+              Analyze Resume
+            </a>
+
+          </div>
+
+        </div>
+
+
+        <!-- Hero Stats -->
+
+        <div class="hero-stats">
+
+          <div class="stat-pill">
+
+            <strong id="statSaved">
+              0
+            </strong>
+
+            <span>
+              Saved
+            </span>
+
+          </div>
+
+
+          <div class="stat-pill">
+
+            <strong id="statMatches">
+              0%
+            </strong>
+
+            <span>
+              Best Match
+            </span>
+
+          </div>
+
+
+          <div class="stat-pill">
+
+            <strong id="statDeadline">
+              0
+            </strong>
+
+            <span>
+              Active Deadlines
+            </span>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =====================================================
+           STATISTICS
+      ====================================================== -->
+
+      <section class="stats-grid">
+
+
+        <div class="stat-card">
+
+          <span class="eyebrow">
+            PROFILE COMPLETION
+          </span>
+
+          <h3 id="profileCompletionPercent">
+            0%
+          </h3>
+
+          <div class="progress-bar large">
+            <span id="profileCompletionBar"></span>
+          </div>
+
+          <p class="muted">
+            Complete your profile to improve recommendations.
+          </p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+          <span class="eyebrow">
+            RECOMMENDED FITS
+          </span>
+
+          <h3 id="recommendedCount">
+            0
+          </h3>
+
+          <p class="muted">
+            Opportunities matched to your profile.
+          </p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+          <span class="eyebrow">
+            ACTIVE OPPORTUNITIES
+          </span>
+
+          <h3 id="activeCount">
+            0
+          </h3>
+
+          <p class="muted">
+            Current internships, events and programs.
+          </p>
+
+        </div>
+
+
+
+        <div class="stat-card">
+
+          <span class="eyebrow">
+            EVENTS THIS WEEK
+          </span>
+
+          <h3 id="eventsCount">
+            0
+          </h3>
+
+          <p class="muted">
+            Upcoming student events and sessions.
+          </p>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =====================================================
+           RECOMMENDATIONS
+      ====================================================== -->
+
+      <section class="content-grid">
+
+
+        <div class="panel">
+
+          <div class="panel-head">
+
+            <div>
+
+              <span class="eyebrow">
+                AI RECOMMENDATIONS
+              </span>
+
+              <h3>
+                Recommended for you
+              </h3>
+
+            </div>
+
+
+            <a
+              href="#opportunities"
+              class="text-link"
+            >
+              View all
+            </a>
+
+          </div>
+
+
+          <div
+            id="recommendedList"
+            class="card-grid"
+          ></div>
+
+        </div>
+
+
+
+        <!-- Recently Added -->
+
+        <div class="panel">
+
+          <div class="panel-head">
+
+            <div>
+
+              <span class="eyebrow">
+                RECENTLY ADDED
+              </span>
+
+              <h3>
+                New opportunities
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="recentList"
+            class="stack-list"
+          ></div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =====================================================
+           OPPORTUNITIES
+      ====================================================== -->
+
+      <section
+        id="opportunities"
+        class="panel"
+      >
+
+        <div class="panel-head">
+
+          <div>
+
+            <span class="eyebrow">
+              OPPORTUNITY DISCOVERY
+            </span>
+
+            <h3>
+              Explore opportunities
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <!-- Filters -->
+
+        <div class="filters">
+
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search opportunities, skills or organizations..."
+          />
+
+
+          <select id="typeFilter">
+
+            <option value="all">
+              All Types
+            </option>
+
+            <option value="internship">
+              Internships
+            </option>
+
+            <option value="hackathon">
+              Hackathons
+            </option>
+
+            <option value="scholarship">
+              Scholarships
+            </option>
+
+            <option value="workshop">
+              Workshops
+            </option>
+
+            <option value="certification">
+              Certifications
+            </option>
+
+            <option value="event">
+              Campus Events
+            </option>
+
+          </select>
+
+
+          <select id="difficultyFilter">
+
+            <option value="all">
+              Any Level
+            </option>
+
+            <option value="Beginner">
+              Beginner
+            </option>
+
+            <option value="Intermediate">
+              Intermediate
+            </option>
+
+            <option value="Advanced">
+              Advanced
+            </option>
+
+          </select>
+
+
+          <select id="categoryFilter">
+
+            <option value="all">
+              All Domains
+            </option>
+
+            <option value="Engineering">
+              Engineering
+            </option>
+
+            <option value="Product">
+              Product
+            </option>
+
+            <option value="Data">
+              Data
+            </option>
+
+            <option value="Design">
+              Design
+            </option>
+
+            <option value="Research">
+              Research
+            </option>
+
+            <option value="Business">
+              Business
+            </option>
+
+            <option value="Wellness">
+              Wellness
+            </option>
+
+          </select>
+
+        </div>
+
+
+
+        <!-- Opportunity Categories -->
+
+        <div class="category-boards">
+
+
+          <div class="category-board">
+
+            <div class="board-label">
+              Internships
+            </div>
+
+            <div
+              id="internshipList"
+              class="card-grid"
+            ></div>
+
+          </div>
+
+
+
+          <div class="category-board">
+
+            <div class="board-label">
+              Hackathons
+            </div>
+
+            <div
+              id="hackathonList"
+              class="card-grid"
+            ></div>
+
+          </div>
+
+
+
+          <div class="category-board">
+
+            <div class="board-label">
+              Scholarships
+            </div>
+
+            <div
+              id="scholarshipList"
+              class="card-grid"
+            ></div>
+
+          </div>
+
+
+
+          <div class="category-board">
+
+            <div class="board-label">
+              Workshops
+            </div>
+
+            <div
+              id="workshopList"
+              class="card-grid"
+            ></div>
+
+          </div>
+
+
+
+          <div class="category-board">
+
+            <div class="board-label">
+              Certifications
+            </div>
+
+            <div
+              id="certificationList"
+              class="card-grid"
+            ></div>
+
+          </div>
+
+
+
+          <div class="category-board">
+
+            <div class="board-label">
+              Campus Events
+            </div>
+
+            <div
+              id="eventList"
+              class="card-grid"
+            ></div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =====================================================
+           ANALYTICS
+      ====================================================== -->
+
+      <section class="content-grid">
+
+
+        <div class="panel">
+
+          <div class="panel-head">
+
+            <div>
+
+              <span class="eyebrow">
+                ANALYTICS
+              </span>
+
+              <h3>
+                Opportunity intelligence
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <div class="chart-grid">
+
+            <canvas id="matchChart"></canvas>
+
+            <canvas id="typeChart"></canvas>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Saved -->
+
+        <div
+          class="panel"
+          id="saved"
+        >
+
+          <div class="panel-head">
+
+            <div>
+
+              <span class="eyebrow">
+                SAVED OPPORTUNITIES
+              </span>
+
+              <h3>
+                Your shortlist
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="savedList"
+            class="stack-list"
+          ></div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =====================================================
+           RESUME AI
+      ====================================================== -->
+
+      <section
+        id="resume"
+        class="content-grid"
+      >
+
+
+        <div class="panel">
+
+          <div class="panel-head">
+
+            <div>
+
+              <span class="eyebrow">
+                AI RESUME ANALYSIS
+              </span>
+
+              <h3>
+                Improve your resume
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <div class="resume-grid">
+
+
+            <!-- Resume Input -->
+
+            <div class="resume-form card-soft">
+
+              <label>
+
+                Resume Upload
+
+                <input
+                  type="file"
+                  id="resumeUpload"
+                  accept=".txt,.md,.pdf"
+                />
+
+              </label>
+
+
+              <label>
+
+                Resume Content
+
+                <textarea
+                  id="resumeText"
+                  rows="8"
+                  placeholder="Paste your resume content here..."
+                ></textarea>
+
+              </label>
+
+
+              <label>
+
+                Skills
+
+                <input
+                  id="resumeSkills"
+                  type="text"
+                  placeholder="Python, React, SQL, Java..."
+                />
+
+              </label>
+
+
+              <label>
+
+                Projects
+
+                <input
+                  id="resumeProjects"
+                  type="text"
+                  placeholder="Project name, technology, outcome..."
+                />
+
+              </label>
+
+
+              <label>
+
+                Certifications
+
+                <input
+                  id="resumeCerts"
+                  type="text"
+                  placeholder="AWS, Google, Microsoft..."
+                />
+
+              </label>
+
+
+              <label>
+
+                Education
+
+                <input
+                  id="resumeEducation"
+                  type="text"
+                  placeholder="B.Tech Computer Science..."
+                />
+
+              </label>
+
+
+              <button
+                id="analyzeResumeBtn"
+                class="btn primary full"
+                type="button"
+              >
+                Analyze Resume
+              </button>
+
+            </div>
+
+
+
+            <!-- Resume Result -->
+
+            <div class="resume-output card-soft">
+
+              <h4>
+                Resume Score
+              </h4>
+
+
+              <div
+                class="score-ring"
+                id="resumeScore"
+              >
+                0
+              </div>
+
+
+              <p class="muted">
+                Your score is based on your skills,
+                projects, education and certifications.
+              </p>
+
+
+              <div
+                class="suggestions-box"
+                id="resumeSuggestions"
+              ></div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+
+        <!-- Eligibility -->
+
+        <div class="panel">
+
+          <div class="panel-head">
+
+            <div>
+
+              <span class="eyebrow">
+                PROFILE MATCHING
+              </span>
+
+              <h3>
+                Eligibility insights
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <div
+            id="eligibilityPanel"
+            class="stack-list"
+          ></div>
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =====================================================
+           EVENTS
+      ====================================================== -->
+
+      <section
+        id="events"
+        class="panel"
+      >
+
+        <div class="panel-head">
+
+          <div>
+
+            <span class="eyebrow">
+              CAMPUS PULSE
+            </span>
+
+            <h3>
+              Upcoming events
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div
+          id="eventCards"
+          class="card-grid"
+        ></div>
+
+      </section>
+
+
+
+      <!-- =====================================================
+           NOTIFICATIONS
+      ====================================================== -->
+
+      <section class="panel">
+
+        <div class="panel-head">
+
+          <div>
+
+            <span class="eyebrow">
+              UPDATES
+            </span>
+
+            <h3>
+              Notifications
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div
+          id="notificationList"
+          class="stack-list"
+        ></div>
+
+      </section>
+
+
+    </main>
+
+  </div>
+
+
+
+  <!-- =========================================================
+       PROFILE MODAL
+  ========================================================== -->
+
+  <div
+    id="profileModal"
+    class="modal hidden"
+  >
+
+    <div class="modal-card">
+
+      <div class="modal-head">
+
+        <div>
+
+          <span class="eyebrow">
+            PROFILE
+          </span>
+
+          <h3>
+            Student Profile
+          </h3>
+
+        </div>
+
+
+        <button
+          class="icon-btn"
+          id="closeProfileModal"
+          type="button"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <form
+        id="profileForm"
+        class="modal-form"
+      >
+
+        <div class="form-grid">
+
+
+          <label>
+
+            Full Name
+
+            <input
+              id="profileName"
+              type="text"
+            />
+
+          </label>
+
+
+          <label>
+
+            Branch / Department
+
+            <input
+              id="profileBranch"
+              type="text"
+              placeholder="Computer Science"
+            />
+
+          </label>
+
+
+          <label>
+
+            Year
+
+            <input
+              id="profileYear"
+              type="number"
+              min="1"
+              max="5"
+            />
+
+          </label>
+
+
+          <label>
+
+            CGPA
+
+            <input
+              id="profileCGPA"
+              type="number"
+              step="0.01"
+              min="0"
+              max="10"
+            />
+
+          </label>
+
+
+          <label>
+
+            Skills
+
+            <input
+              id="profileSkills"
+              type="text"
+              placeholder="Python, React, SQL..."
+            />
+
+          </label>
+
+
+          <label>
+
+            Interests
+
+            <input
+              id="profileInterests"
+              type="text"
+              placeholder="AI, Data Science, Startups..."
+            />
+
+          </label>
+
+
+          <label>
+
+            Career Domain
+
+            <input
+              id="profileDomain"
+              type="text"
+              placeholder="Software Engineering"
+            />
+
+          </label>
+
+        </div>
+
+
+        <button
+          class="btn primary full"
+          type="submit"
+        >
+          Save Profile
+        </button>
+
+      </form>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================================================
+       OPPORTUNITY MODAL
+  ========================================================== -->
+
+  <div
+    id="opportunityModal"
+    class="modal hidden"
+  >
+
+    <div class="modal-card large">
+
+      <div class="modal-head">
+
+        <div>
+
+          <span class="eyebrow">
+            OPPORTUNITY DETAILS
+          </span>
+
+          <h3 id="modalTitle">
+            Opportunity
+          </h3>
+
+        </div>
+
+
+        <button
+          class="icon-btn"
+          id="closeOpportunityModal"
+          type="button"
+        >
+          ×
+        </button>
+
+      </div>
+
+
+      <div
+        id="modalContent"
+        class="modal-content"
+      ></div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =========================================================
+       TOAST NOTIFICATIONS
+  ========================================================== -->
+
+  <div
+    id="toastContainer"
+    class="toast-container"
+  ></div>
+
+
+  <!-- =========================================================
+       APPLICATION SCRIPT
+  ========================================================== -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>
